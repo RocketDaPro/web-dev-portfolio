@@ -1,0 +1,866 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOUNDER OS — CEO War Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07090d;
+  --surface: #0d1117;
+  --surface2: #161b22;
+  --border: #21262d;
+  --border2: #30363d;
+  --accent: #f0a500;
+  --accent-dim: rgba(240,165,0,0.12);
+  --accent2: #00d4ff;
+  --accent2-dim: rgba(0,212,255,0.10);
+  --green: #00e87a;
+  --green-dim: rgba(0,232,122,0.10);
+  --red: #ff4757;
+  --red-dim: rgba(255,71,87,0.10);
+  --purple: #bd93f9;
+  --purple-dim: rgba(189,147,249,0.10);
+  --orange: #ff9f43;
+  --orange-dim: rgba(255,159,67,0.10);
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --muted2: #6e7681;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'IBM Plex Sans', sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font-family:var(--font-body); min-height:100vh; overflow-x:hidden; }
+body::before { content:''; position:fixed; inset:0; background-image: linear-gradient(rgba(240,165,0,0.025) 1px,transparent 1px), linear-gradient(90deg,rgba(240,165,0,0.025) 1px,transparent 1px); background-size:48px 48px; pointer-events:none; z-index:0; }
+.glow { position:fixed; border-radius:50%; filter:blur(130px); pointer-events:none; z-index:0; }
+.glow-gold { width:600px; height:600px; background:rgba(240,165,0,0.055); top:-200px; right:-200px; }
+.glow-blue { width:500px; height:500px; background:rgba(0,212,255,0.04); bottom:100px; left:-200px; }
+
+/* SIDEBAR */
+.sidebar { position:fixed; left:0; top:0; bottom:0; width:210px; background:rgba(13,17,23,0.97); border-right:1px solid var(--border); z-index:100; display:flex; flex-direction:column; padding:28px 0 20px; backdrop-filter:blur(20px); overflow-y:auto; }
+.sidebar-logo { font-family:var(--font-display); font-size:20px; letter-spacing:0.12em; color:var(--text); padding:0 18px 20px; border-bottom:1px solid var(--border); margin-bottom:12px; }
+.sidebar-logo span { color:var(--accent); }
+.nav-label { font-family:var(--font-mono); font-size:9px; letter-spacing:0.2em; color:var(--muted2); text-transform:uppercase; padding:10px 18px 4px; }
+.nav-item { display:flex; align-items:center; gap:9px; padding:7px 18px; font-size:12px; color:var(--muted); text-decoration:none; transition:all 0.15s; font-family:var(--font-mono); letter-spacing:0.03em; border-left:2px solid transparent; }
+.nav-item:hover, .nav-item.active { color:var(--text); background:rgba(255,255,255,0.03); border-left-color:var(--accent); }
+.nav-icon { font-size:12px; min-width:15px; }
+.sidebar-footer { margin-top:auto; padding:14px 18px 0; border-top:1px solid var(--border); }
+.sidebar-footer p { font-family:var(--font-mono); font-size:10px; color:var(--muted2); line-height:1.6; }
+
+/* MAIN */
+.main { margin-left:210px; position:relative; z-index:1; }
+.content { max-width:800px; padding:0 36px 100px; margin:0 auto; }
+
+/* HERO */
+.hero { padding:56px 36px 40px; border-bottom:1px solid var(--border); max-width:800px; margin:0 auto; }
+.hero-tag { font-family:var(--font-mono); font-size:11px; letter-spacing:0.2em; color:var(--accent); margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+.hero-tag::before { content:''; width:28px; height:1px; background:var(--accent); }
+.hero-h1 { font-family:var(--font-display); font-size:clamp(60px,9vw,96px); line-height:0.9; letter-spacing:0.03em; }
+.hero-sub { font-family:var(--font-display); font-size:clamp(18px,3vw,28px); color:var(--muted); letter-spacing:0.1em; margin-top:6px; }
+.hero-meta { display:flex; gap:16px; margin-top:24px; flex-wrap:wrap; }
+.pill { display:flex; align-items:center; gap:7px; font-family:var(--font-mono); font-size:11px; color:var(--muted); border:1px solid var(--border2); padding:5px 12px; border-radius:3px; background:var(--surface2); }
+.pulse { width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); animation:blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* SECTIONS */
+.psec { padding-top:48px; }
+.sep { height:1px; background:linear-gradient(90deg,transparent,var(--border2),transparent); margin:44px 0 0; }
+.big-label { font-family:var(--font-display); font-size:44px; letter-spacing:0.06em; color:var(--muted2); margin-bottom:32px; margin-top:8px; }
+.sec-head { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+.sec-num { font-family:var(--font-mono); font-size:11px; color:var(--muted2); letter-spacing:0.1em; min-width:26px; }
+.sec-emoji { font-size:17px; }
+.sec-title { font-family:var(--font-display); font-size:28px; letter-spacing:0.05em; color:var(--text); }
+.sec-badge { margin-left:auto; font-family:var(--font-mono); font-size:10px; letter-spacing:0.06em; padding:3px 9px; border-radius:2px; text-transform:uppercase; white-space:nowrap; }
+.b-blue { background:var(--accent2-dim); color:var(--accent2); border:1px solid rgba(0,212,255,0.2); }
+.b-gold { background:var(--accent-dim); color:var(--accent); border:1px solid rgba(240,165,0,0.2); }
+.b-green { background:var(--green-dim); color:var(--green); border:1px solid rgba(0,232,122,0.2); }
+.sec-line { height:1px; background:linear-gradient(90deg,var(--accent),var(--border),transparent); margin-bottom:24px; }
+
+/* DB CARD */
+.db-card { background:var(--surface); border:1px solid var(--border); border-radius:5px; overflow:hidden; margin-bottom:16px; }
+.db-head { background:var(--surface2); padding:11px 18px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); }
+.db-name { font-family:var(--font-mono); font-size:13px; font-weight:600; color:var(--text); }
+.db-view { font-family:var(--font-mono); font-size:10px; color:var(--muted2); letter-spacing:0.06em; }
+
+/* PROPERTY TABLE */
+.pt { width:100%; border-collapse:collapse; }
+.pt th { font-family:var(--font-mono); font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted2); padding:8px 16px; text-align:left; border-bottom:1px solid var(--border); background:rgba(255,255,255,0.01); }
+.pt td { padding:10px 16px; font-size:12px; border-bottom:1px solid rgba(33,38,45,0.5); vertical-align:middle; }
+.pt tr:last-child td { border-bottom:none; }
+.pt tr:hover td { background:rgba(255,255,255,0.007); }
+.pn { font-family:var(--font-mono); font-size:12px; color:var(--text); font-weight:600; }
+.tc { font-family:var(--font-mono); font-size:10px; padding:2px 7px; border-radius:2px; display:inline-block; white-space:nowrap; background:var(--accent2-dim); color:var(--accent2); border:1px solid rgba(0,212,255,0.15); }
+.pnotes { font-size:12px; color:var(--muted); line-height:1.6; }
+
+/* TAGS */
+.tag { display:inline-block; padding:2px 7px; border-radius:2px; font-family:var(--font-mono); font-size:10px; margin:2px 2px 2px 0; }
+.tg { background:var(--accent-dim); color:var(--accent); border:1px solid rgba(240,165,0,0.2); }
+.tb { background:var(--accent2-dim); color:var(--accent2); border:1px solid rgba(0,212,255,0.15); }
+.tgr { background:var(--green-dim); color:var(--green); border:1px solid rgba(0,232,122,0.15); }
+.tr { background:var(--red-dim); color:var(--red); border:1px solid rgba(255,71,87,0.15); }
+.tgy { background:rgba(139,148,158,0.1); color:var(--muted); border:1px solid rgba(139,148,158,0.15); }
+.tp { background:var(--purple-dim); color:var(--purple); border:1px solid rgba(189,147,249,0.15); }
+.to { background:var(--orange-dim); color:var(--orange); border:1px solid rgba(255,159,67,0.15); }
+
+/* INFO BOX */
+.ib { border-radius:4px; padding:14px 18px; margin-bottom:14px; position:relative; overflow:hidden; }
+.ib::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; }
+.ib-gold { background:var(--accent-dim); border:1px solid rgba(240,165,0,0.2); }
+.ib-gold::before { background:var(--accent); }
+.ib-gold h4 { color:var(--accent); }
+.ib-blue { background:var(--accent2-dim); border:1px solid rgba(0,212,255,0.15); }
+.ib-blue::before { background:var(--accent2); }
+.ib-blue h4 { color:var(--accent2); }
+.ib-green { background:var(--green-dim); border:1px solid rgba(0,232,122,0.15); }
+.ib-green::before { background:var(--green); }
+.ib-green h4 { color:var(--green); }
+.ib-red { background:var(--red-dim); border:1px solid rgba(255,71,87,0.15); }
+.ib-red::before { background:var(--red); }
+.ib-red h4 { color:var(--red); }
+.ib-purple { background:var(--purple-dim); border:1px solid rgba(189,147,249,0.2); }
+.ib-purple::before { background:var(--purple); }
+.ib-purple h4 { color:var(--purple); }
+.ib h4 { font-family:var(--font-mono); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; margin-bottom:7px; }
+.ib p, .ib li { font-size:12px; color:var(--muted); line-height:1.7; }
+.ib ul, .ib ol { padding-left:16px; }
+
+/* GRIDS */
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+.g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:14px; }
+
+/* WEEKLY OVERVIEW */
+.day-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:5px; overflow:hidden; margin-bottom:20px; }
+.dc { background:var(--surface); padding:13px 10px; transition:background 0.15s; }
+.dc:hover { background:var(--surface2); }
+.dlabel { font-family:var(--font-mono); font-size:9px; letter-spacing:0.18em; text-transform:uppercase; margin-bottom:5px; display:flex; align-items:center; gap:5px; }
+.ddot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+.dtitle { font-size:11px; font-weight:700; color:var(--text); margin-bottom:5px; line-height:1.3; }
+.dtasks { list-style:none; font-size:10px; color:var(--muted); line-height:1.7; }
+.dtasks li::before { content:'› '; color:var(--muted2); }
+
+/* DAY CARDS */
+.day-card { border-radius:5px; overflow:hidden; margin-bottom:14px; border:1px solid var(--border); }
+.dch { padding:14px 18px; display:flex; align-items:center; gap:12px; }
+.dcnum { font-family:var(--font-display); font-size:34px; line-height:1; opacity:0.6; }
+.dci { flex:1; }
+.dcd { font-family:var(--font-mono); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; margin-bottom:2px; }
+.dct { font-family:var(--font-display); font-size:21px; letter-spacing:0.05em; line-height:1; }
+.dco { font-family:var(--font-mono); font-size:10px; margin-left:auto; padding:3px 10px; border-radius:2px; white-space:nowrap; }
+.dcb { padding:14px 18px; background:var(--surface); border-top:1px solid var(--border); }
+
+.dc-mon .dch { background:rgba(0,212,255,0.06); } .dc-mon .dcd,.dc-mon .dct { color:var(--accent2); } .dc-mon .dco { background:var(--accent2-dim); color:var(--accent2); border:1px solid rgba(0,212,255,0.2); }
+.dc-tue .dch { background:rgba(0,232,122,0.05); } .dc-tue .dcd,.dc-tue .dct { color:var(--green); } .dc-tue .dco { background:var(--green-dim); color:var(--green); border:1px solid rgba(0,232,122,0.2); }
+.dc-wed .dch { background:rgba(240,165,0,0.06); } .dc-wed .dcd,.dc-wed .dct { color:var(--accent); } .dc-wed .dco { background:var(--accent-dim); color:var(--accent); border:1px solid rgba(240,165,0,0.2); }
+.dc-thu .dch { background:rgba(189,147,249,0.05); } .dc-thu .dcd,.dc-thu .dct { color:var(--purple); } .dc-thu .dco { background:var(--purple-dim); color:var(--purple); border:1px solid rgba(189,147,249,0.2); }
+.dc-fri .dch { background:rgba(255,71,87,0.05); } .dc-fri .dcd,.dc-fri .dct { color:var(--red); } .dc-fri .dco { background:var(--red-dim); color:var(--red); border:1px solid rgba(255,71,87,0.2); }
+.dc-sat .dch { background:rgba(255,159,67,0.05); } .dc-sat .dcd,.dc-sat .dct { color:var(--orange); } .dc-sat .dco { background:var(--orange-dim); color:var(--orange); border:1px solid rgba(255,159,67,0.2); }
+.dc-sun .dch { background:rgba(139,148,158,0.07); } .dc-sun .dcd { color:var(--muted); } .dc-sun .dct { color:var(--text); } .dc-sun .dco { background:rgba(139,148,158,0.1); color:var(--muted); border:1px solid var(--border2); }
+
+/* ROTATION TABLE */
+.rt { width:100%; border-collapse:collapse; background:var(--surface2); border-radius:4px; overflow:hidden; border:1px solid var(--border); }
+.rt th { font-family:var(--font-mono); font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted2); padding:8px 14px; text-align:left; border-bottom:1px solid var(--border); background:var(--surface2); }
+.rt td { padding:9px 14px; font-size:12px; color:var(--text); border-bottom:1px solid rgba(33,38,45,0.4); }
+.rt tr:last-child td { border-bottom:none; }
+.rt tr:hover td { background:rgba(255,255,255,0.01); }
+.rt td:first-child { font-family:var(--font-mono); color:var(--accent); font-weight:600; min-width:60px; }
+
+/* MILESTONES */
+.ms-list { display:flex; flex-direction:column; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:5px; overflow:hidden; margin-bottom:20px; }
+.ms-row { background:var(--surface); display:grid; grid-template-columns:80px 1fr auto; align-items:center; padding:16px 18px; gap:16px; transition:background 0.15s; }
+.ms-row:hover { background:var(--surface2); }
+.ms-age { font-family:var(--font-display); font-size:26px; color:var(--accent); letter-spacing:0.03em; line-height:1; }
+.ms-label { font-size:13px; font-weight:700; color:var(--text); margin-bottom:3px; }
+.ms-sub { font-family:var(--font-mono); font-size:10px; color:var(--muted); }
+.ms-target { font-family:var(--font-display); font-size:22px; color:var(--green); letter-spacing:0.03em; text-align:right; white-space:nowrap; }
+
+/* FORMULA */
+.formula { background:linear-gradient(135deg,rgba(240,165,0,0.07),rgba(240,165,0,0.02)); border:1px solid rgba(240,165,0,0.25); border-radius:5px; padding:28px 24px; text-align:center; margin:28px 0; }
+.formula-txt { font-family:var(--font-display); font-size:clamp(18px,4vw,34px); letter-spacing:0.1em; color:var(--text); }
+.formula-txt .plus { color:var(--accent); margin:0 10px; }
+.formula-txt .eq { color:var(--accent2); margin:0 10px; }
+.formula-sub { font-family:var(--font-mono); font-size:12px; color:var(--muted); margin-top:10px; letter-spacing:0.08em; }
+
+/* Q LIST */
+.q-list { display:flex; flex-direction:column; gap:2px; margin-bottom:14px; }
+.q-item { display:flex; gap:12px; align-items:flex-start; padding:11px 14px; background:var(--surface); border:1px solid var(--border); border-radius:3px; font-size:12px; color:var(--muted); line-height:1.5; }
+.q-num { font-family:var(--font-mono); font-size:11px; color:var(--accent); min-width:22px; margin-top:1px; }
+
+code { font-family:var(--font-mono); font-size:11px; background:var(--accent-dim); color:var(--accent); padding:1px 5px; border-radius:2px; }
+
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--border2); border-radius:3px; }
+
+@media (max-width:860px) {
+  .sidebar { display:none; }
+  .main { margin-left:0; }
+  .content { padding:0 16px 80px; }
+  .hero { padding:36px 16px 28px; }
+  .g2,.g3 { grid-template-columns:1fr; }
+  .day-grid { grid-template-columns:repeat(4,1fr); }
+  .ms-row { grid-template-columns:70px 1fr; }
+  .ms-target { display:none; }
+}
+</style>
+</head>
+<body>
+<div class="glow glow-gold"></div>
+<div class="glow glow-blue"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">FOUNDER<span>OS</span></div>
+  <div class="nav-label">Databases</div>
+  <a class="nav-item" href="#weekly-tracker"><span class="nav-icon">📋</span>Weekly Tracker</a>
+  <a class="nav-item" href="#skill-tracker"><span class="nav-icon">⚡</span>Skill Tracker</a>
+  <a class="nav-item" href="#outreach-crm"><span class="nav-icon">📤</span>Outreach CRM</a>
+  <a class="nav-item" href="#roadmap"><span class="nav-icon">🗺</span>12-Wk Roadmap</a>
+  <a class="nav-item" href="#portfolio"><span class="nav-icon">🏗</span>Build Portfolio</a>
+  <div class="nav-label">Daily Blocks</div>
+  <a class="nav-item" href="#mon"><span class="nav-icon" style="color:#00d4ff">●</span>Monday</a>
+  <a class="nav-item" href="#tue"><span class="nav-icon" style="color:#00e87a">●</span>Tuesday</a>
+  <a class="nav-item" href="#wed"><span class="nav-icon" style="color:#f0a500">●</span>Wednesday</a>
+  <a class="nav-item" href="#thu"><span class="nav-icon" style="color:#bd93f9">●</span>Thursday</a>
+  <a class="nav-item" href="#fri"><span class="nav-icon" style="color:#ff4757">●</span>Friday</a>
+  <a class="nav-item" href="#sat"><span class="nav-icon" style="color:#ff9f43">●</span>Saturday</a>
+  <a class="nav-item" href="#sun"><span class="nav-icon" style="color:#8b949e">●</span>Sunday</a>
+  <div class="nav-label">Strategy</div>
+  <a class="nav-item" href="#milestones"><span class="nav-icon">🎯</span>Milestones</a>
+  <a class="nav-item" href="#formula"><span class="nav-icon">⚙</span>Core Formula</a>
+  <div class="sidebar-footer"><p>FOUNDER OS · v1.0<br>15–21 Plan · CEO War Room</p></div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Founder Operating System</div>
+    <div class="hero-h1"><span style="color:var(--text)">FOUNDER</span><span style="color:var(--accent)">OS</span></div>
+    <div class="hero-sub">CEO WAR ROOM — 15 TO 21 PLAN</div>
+    <div class="hero-meta">
+      <div class="pill"><span class="pulse"></span>5 Core Databases</div>
+      <div class="pill"><span class="pulse"></span>12-Week Cycle</div>
+      <div class="pill"><span class="pulse"></span>7-Day Execution System</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="psec">
+      <div class="ib ib-gold">
+        <h4>⚡ How to build this in Notion</h4>
+        <ol style="padding-left:18px">
+          <li style="color:var(--muted);font-size:12px;line-height:1.8">Create a new Notion page → Title: <code>FOUNDER OS</code> → Icon: ⚔️</li>
+          <li style="color:var(--muted);font-size:12px;line-height:1.8">Create each database as an <strong style="color:var(--text)">inline database</strong> inside the main page</li>
+          <li style="color:var(--muted);font-size:12px;line-height:1.8">Add all properties exactly as listed — type shown per row</li>
+          <li style="color:var(--muted);font-size:12px;line-height:1.8">Set the view type: Table / Board / Gallery as noted on each</li>
+          <li style="color:var(--muted);font-size:12px;line-height:1.8">Use the Weekly System section below as Toggle sections inside each day</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ====== DATABASES ====== -->
+    <div class="sep"></div>
+    <div class="psec"><div class="big-label">DATABASES</div></div>
+
+    <!-- DB 1 -->
+    <div class="psec" id="weekly-tracker">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <span class="sec-emoji">🔥</span>
+        <span class="sec-title">WEEKLY EXECUTION TRACKER</span>
+        <span class="sec-badge b-blue">Table View</span>
+      </div>
+      <div class="sec-line"></div>
+      <div class="db-card">
+        <div class="db-head"><span class="db-name">Weekly Execution Tracker</span><span class="db-view">Table · 1 row = 1 week</span></div>
+        <table class="pt">
+          <thead><tr><th>Property</th><th>Type</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="pn">Week #</td><td><span class="tc">Number</span></td><td class="pnotes">1 → 12, then repeat each cycle</td></tr>
+            <tr><td class="pn">Technical Goal</td><td><span class="tc">Text</span></td><td class="pnotes">What feature you're building this week (e.g. "Responsive Navbar")</td></tr>
+            <tr><td class="pn">Sales Goal</td><td><span class="tc">Text</span></td><td class="pnotes">Script version to test or outreach target</td></tr>
+            <tr><td class="pn">Money Goal</td><td><span class="tc">Text</span></td><td class="pnotes">Revenue target or savings milestone this week</td></tr>
+            <tr><td class="pn">Emails Sent</td><td><span class="tc">Number</span></td><td class="pnotes">Raw count — target 60–100 per week</td></tr>
+            <tr><td class="pn">Replies</td><td><span class="tc">Number</span></td><td class="pnotes">If Replies ÷ Sent &lt; 5% → fix script on Tuesday</td></tr>
+            <tr><td class="pn">Calls Booked</td><td><span class="tc">Number</span></td><td class="pnotes">Discovery calls scheduled this week</td></tr>
+            <tr><td class="pn">Built Feature</td><td><span class="tc">Text</span></td><td class="pnotes">Name of the exact thing you built and pushed</td></tr>
+            <tr><td class="pn">Shipped?</td><td><span class="tc">Checkbox</span></td><td class="pnotes">✓ = pushed to GitHub and/or deployed live</td></tr>
+            <tr><td class="pn">Weekly Review Notes</td><td><span class="tc">Text</span></td><td class="pnotes">Sunday CEO debrief — what worked, what didn't, next week's main focus</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- DB 2 -->
+    <div class="psec" id="skill-tracker">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <span class="sec-emoji">🧑‍💻</span>
+        <span class="sec-title">TECHNICAL SKILL TRACKER</span>
+        <span class="sec-badge b-blue">Table View</span>
+      </div>
+      <div class="sec-line"></div>
+      <div class="db-card">
+        <div class="db-head"><span class="db-name">Skill Progression</span><span class="db-view">Table · 1 row = 1 skill</span></div>
+        <table class="pt">
+          <thead><tr><th>Property</th><th>Type</th><th>Notes / Values</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="pn">Skill</td><td><span class="tc">Select</span></td>
+              <td class="pnotes">
+                <span class="tag tg">HTML/CSS</span><span class="tag tg">JavaScript</span><span class="tag tg">Backend</span><span class="tag tg">APIs</span><span class="tag tg">Databases</span><span class="tag tg">UI/UX</span><span class="tag tg">SEO</span>
+              </td>
+            </tr>
+            <tr><td class="pn">Level (1–10)</td><td><span class="tc">Number</span></td><td class="pnotes">Self-rated: 1 = just started · 10 = can teach others</td></tr>
+            <tr><td class="pn">Last Practiced</td><td><span class="tc">Date</span></td><td class="pnotes">Keep every skill practiced at least once a week</td></tr>
+            <tr><td class="pn">Project Applied To</td><td><span class="tc">Text</span></td><td class="pnotes">Which real build used this skill this week</td></tr>
+            <tr><td class="pn">Thursday Module</td><td><span class="tc">Text</span></td><td class="pnotes">Course modules completed for this skill this week</td></tr>
+            <tr><td class="pn">Notes</td><td><span class="tc">Text</span></td><td class="pnotes">Gaps, resources, what to focus on next</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ib ib-blue" style="margin-top:0">
+        <h4>💡 Notion Tip</h4>
+        <p>Create one row per skill. Update "Level" every Sunday CEO Review. If a skill hasn't been practiced in 7+ days, it becomes next week's Thursday focus.</p>
+      </div>
+    </div>
+
+    <!-- DB 3 -->
+    <div class="psec" id="outreach-crm">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <span class="sec-emoji">📤</span>
+        <span class="sec-title">OUTREACH CRM</span>
+        <span class="sec-badge b-blue">Table View</span>
+      </div>
+      <div class="sec-line"></div>
+      <div class="db-card">
+        <div class="db-head"><span class="db-name">Outreach Tracker</span><span class="db-view">Table · 1 row = 1 prospect</span></div>
+        <table class="pt">
+          <thead><tr><th>Property</th><th>Type</th><th>Notes / Values</th></tr></thead>
+          <tbody>
+            <tr><td class="pn">Business Name</td><td><span class="tc">Title</span></td><td class="pnotes">Company or prospect name — primary column</td></tr>
+            <tr><td class="pn">Industry</td><td><span class="tc">Select</span></td><td class="pnotes">Restaurant, Trades, Retail, Real Estate, Local Biz, SaaS, etc.</td></tr>
+            <tr><td class="pn">Email Sent Date</td><td><span class="tc">Date</span></td><td class="pnotes">Date of first outreach</td></tr>
+            <tr>
+              <td class="pn">Status</td><td><span class="tc">Select</span></td>
+              <td class="pnotes">
+                <span class="tag tgy">Sent</span><span class="tag tb">Replied</span><span class="tag tg">Follow-up</span><span class="tag tgr">Booked Call</span><span class="tag tgr">Closed</span><span class="tag tr">No Response</span>
+              </td>
+            </tr>
+            <tr><td class="pn">Deal Value ($)</td><td><span class="tc">Number</span></td><td class="pnotes">Estimated or confirmed project value</td></tr>
+            <tr><td class="pn">Notes</td><td><span class="tc">Text</span></td><td class="pnotes">Context, objections, follow-up dates, what they said</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ib ib-red" style="margin-top:0">
+        <h4>⚠️ Reply Rate Rule</h4>
+        <p><strong style="color:var(--text)">Formula: Replies ÷ Emails Sent × 100 = Reply Rate %</strong><br>
+        If reply rate drops below 5% → rewrite cold email on Tuesday before next Wednesday's send. Outreach happens every Wednesday. Non-negotiable.</p>
+      </div>
+    </div>
+
+    <!-- DB 4 -->
+    <div class="psec" id="roadmap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <span class="sec-emoji">🚀</span>
+        <span class="sec-title">12-WEEK ROADMAP</span>
+        <span class="sec-badge b-gold">Board View · Group by Status</span>
+      </div>
+      <div class="sec-line"></div>
+      <div class="db-card">
+        <div class="db-head"><span class="db-name">12 Week Mission</span><span class="db-view">Board → Group by Status (3 columns)</span></div>
+        <table class="pt">
+          <thead><tr><th>Property</th><th>Type</th><th>Notes / Values</th></tr></thead>
+          <tbody>
+            <tr><td class="pn">Week #</td><td><span class="tc">Number</span></td><td class="pnotes">1 through 12</td></tr>
+            <tr><td class="pn">Main Technical Build</td><td><span class="tc">Text</span></td><td class="pnotes">Monday's build target for this week (use rotation below)</td></tr>
+            <tr><td class="pn">Sales Focus</td><td><span class="tc">Text</span></td><td class="pnotes">Script version to test, niche to target this week</td></tr>
+            <tr><td class="pn">System Focus</td><td><span class="tc">Text</span></td><td class="pnotes">What to systematize: email automation, CRM, offer, target list</td></tr>
+            <tr>
+              <td class="pn">Status</td><td><span class="tc">Select</span></td>
+              <td class="pnotes"><span class="tag tgy">Planned</span><span class="tag tg">In Progress</span><span class="tag tgr">Completed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ib ib-gold" style="margin-top:0">
+        <h4>📋 Pre-filled 12-Week Build Rotation — paste into Main Technical Build</h4>
+        <table class="rt" style="margin-top:8px">
+          <thead><tr><th>Week</th><th>Build Target</th></tr></thead>
+          <tbody>
+            <tr><td>WK 01</td><td>Responsive Navbar</td></tr>
+            <tr><td>WK 02</td><td>Hero Section + CTA Button</td></tr>
+            <tr><td>WK 03</td><td>Contact Form with Validation</td></tr>
+            <tr><td>WK 04</td><td>Services Section Layout</td></tr>
+            <tr><td>WK 05</td><td>Pricing Section</td></tr>
+            <tr><td>WK 06</td><td>Listings Grid (real estate style)</td></tr>
+            <tr><td>WK 07</td><td>Booking Form</td></tr>
+            <tr><td>WK 08</td><td>Basic Animations (CSS / JS)</td></tr>
+            <tr><td>WK 09</td><td>Full Mobile Responsiveness Audit</td></tr>
+            <tr><td>WK 10</td><td>SEO Structure Basics (meta, headings, sitemap)</td></tr>
+            <tr><td>WK 11</td><td>Connect to Simple Backend (Formspree or Node.js)</td></tr>
+            <tr><td>WK 12</td><td>Rebuild Full Homepage From Scratch — timed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- DB 5 -->
+    <div class="psec" id="portfolio">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <span class="sec-emoji">🏗</span>
+        <span class="sec-title">BUILD PORTFOLIO</span>
+        <span class="sec-badge b-green">Gallery View</span>
+      </div>
+      <div class="sec-line"></div>
+      <div class="db-card">
+        <div class="db-head"><span class="db-name">Build Portfolio</span><span class="db-view">Gallery · Card image = Screenshot</span></div>
+        <table class="pt">
+          <thead><tr><th>Property</th><th>Type</th><th>Notes / Values</th></tr></thead>
+          <tbody>
+            <tr><td class="pn">Project Name</td><td><span class="tc">Title</span></td><td class="pnotes">Name of the site, component, or feature</td></tr>
+            <tr>
+              <td class="pn">Type</td><td><span class="tc">Select</span></td>
+              <td class="pnotes"><span class="tag tgr">Client</span><span class="tag tb">Demo</span><span class="tag tgy">Personal</span></td>
+            </tr>
+            <tr><td class="pn">Live Link</td><td><span class="tc">URL</span></td><td class="pnotes">Deployed URL — Vercel, Netlify, GitHub Pages</td></tr>
+            <tr><td class="pn">GitHub Repo</td><td><span class="tc">URL</span></td><td class="pnotes">Direct repo link — push every Friday</td></tr>
+            <tr><td class="pn">Skills Used</td><td><span class="tc">Multi-select</span></td><td class="pnotes">HTML, CSS, JS, React, Node, APIs, etc.</td></tr>
+            <tr><td class="pn">Completed Date</td><td><span class="tc">Date</span></td><td class="pnotes">The Friday it went live</td></tr>
+            <tr><td class="pn">Screenshot</td><td><span class="tc">Files & Media</span></td><td class="pnotes">Upload screenshot → becomes the Gallery card image</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ib ib-green" style="margin-top:0">
+        <h4>🎯 12-Week Portfolio Targets</h4>
+        <ul>
+          <li>1 full demo website (built for a fictional or real client)</li>
+          <li>1 personal site showcasing your work and skills</li>
+          <li>GitHub activity every single week — no blank weeks</li>
+          <li>12+ components documented with screenshots</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ====== WEEKLY SYSTEM ====== -->
+    <div class="sep"></div>
+    <div class="psec">
+      <div class="big-label">WEEKLY SYSTEM</div>
+      <p style="font-size:12px;color:var(--muted);font-family:var(--font-mono);letter-spacing:0.05em;margin-bottom:28px;margin-top:-20px">// COPY EACH BLOCK INTO NOTION AS A TOGGLE SECTION INSIDE YOUR PAGE</p>
+
+      <!-- OVERVIEW GRID -->
+      <div class="day-grid">
+        <div class="dc">
+          <div class="dlabel"><span class="ddot" style="background:#00d4ff;box-shadow:0 0 5px #00d4ff"></span><span style="color:#00d4ff">MON</span></div>
+          <div class="dtitle">Deep Technical</div>
+          <ul class="dtasks"><li>1 feature, scratch</li><li>No AI code</li><li>Push GitHub</li></ul>
+        </div>
+        <div class="dc">
+          <div class="dlabel"><span class="ddot" style="background:#00e87a;box-shadow:0 0 5px #00e87a"></span><span style="color:#00e87a">TUE</span></div>
+          <div class="dtitle">Sales Practice</div>
+          <ul class="dtasks"><li>Rewrite email</li><li>Fix 1 objection</li><li>10× out loud</li></ul>
+        </div>
+        <div class="dc">
+          <div class="dlabel"><span class="ddot" style="background:#f0a500;box-shadow:0 0 5px #f0a500"></span><span style="color:#f0a500">WED</span></div>
+          <div class="dtitle">Outreach Day</div>
+          <ul class="dtasks"><li>30 businesses</li><li>60–100 emails</li><li>Log in CRM</li></ul>
+        </div>
+        <div class="dc">
+          <div class="dlabel"><span class="ddot" style="background:#bd93f9;box-shadow:0 0 5px #bd93f9"></span><span style="color:#bd93f9">THU</span></div>
+          <div class="dtitle">Learning</div>
+          <ul class="dtasks"><li>2–3 modules</li><li>Notes in Notion</li><li>Mini-build</li></ul>
+        </div>
+        <div class="dc">
+          <div class="dlabel"><span class="ddot" style="background:#ff4757;box-shadow:0 0 5px #ff4757"></span><span style="color:#ff4757">FRI</span></div>
+          <div class="dtitle">Build Session</div>
+          <ul class="dtasks"><li>Deploy live</li><li>Update portfolio</li><li>Shipped ✓</li></ul>
+        </div>
+        <div class="dc">
+          <div class="dlabel"><span class="ddot" style="background:#ff9f43;box-shadow:0 0 5px #ff9f43"></span><span style="color:#ff9f43">SAT</span></div>
+          <div class="dtitle">Deep Work</div>
+          <ul class="dtasks"><li>2hrs no scroll</li><li>Wk A: project</li><li>Wk B: systems</li></ul>
+        </div>
+        <div class="dc">
+          <div class="dlabel"><span class="ddot" style="background:#8b949e"></span><span style="color:#8b949e">SUN</span></div>
+          <div class="dtitle">CEO Review</div>
+          <ul class="dtasks"><li>Fill tracker</li><li>Answer 5 Qs</li><li>Set 3 goals</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MONDAY -->
+    <div class="psec" id="mon">
+      <div class="day-card dc-mon">
+        <div class="dch">
+          <div class="dcnum" style="color:#00d4ff">01</div>
+          <div class="dci"><div class="dcd">Monday</div><div class="dct">DEEP TECHNICAL BLOCK</div></div>
+          <div class="dco">Outcome: Build Real Skill</div>
+        </div>
+        <div class="dcb">
+          <div class="g2" style="margin-bottom:12px">
+            <div class="ib ib-blue" style="margin-bottom:0">
+              <h4>Each Week You Must:</h4>
+              <ol style="padding-left:16px">
+                <li style="color:var(--muted);font-size:12px;line-height:1.8">Pick ONE feature from the rotation</li>
+                <li style="color:var(--muted);font-size:12px;line-height:1.8">Build it from scratch — <strong style="color:var(--text)">no AI generation</strong></li>
+                <li style="color:var(--muted);font-size:12px;line-height:1.8">Push it to GitHub before end of day</li>
+              </ol>
+            </div>
+            <div class="ib ib-gold" style="margin-bottom:0">
+              <h4>The Rule</h4>
+              <p style="font-size:13px;color:var(--text);font-style:italic">"If you can't explain how it works, you don't understand it yet."</p>
+              <p style="margin-top:6px">No shortcuts. Build muscle through repetition.</p>
+            </div>
+          </div>
+          <p style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.15em;color:var(--accent2);text-transform:uppercase;margin-bottom:8px">12-Week Build Rotation → Paste into Notion as a Toggle</p>
+          <table class="rt">
+            <thead><tr><th>Week</th><th>Build Target</th></tr></thead>
+            <tbody>
+              <tr><td>WK 01</td><td>Responsive Navbar</td></tr>
+              <tr><td>WK 02</td><td>Hero Section + CTA Button</td></tr>
+              <tr><td>WK 03</td><td>Contact Form with Validation</td></tr>
+              <tr><td>WK 04</td><td>Services Section Layout</td></tr>
+              <tr><td>WK 05</td><td>Pricing Section</td></tr>
+              <tr><td>WK 06</td><td>Listings Grid (real estate style)</td></tr>
+              <tr><td>WK 07</td><td>Booking Form</td></tr>
+              <tr><td>WK 08</td><td>Basic Animations (CSS / JS)</td></tr>
+              <tr><td>WK 09</td><td>Full Mobile Responsiveness Audit</td></tr>
+              <tr><td>WK 10</td><td>SEO Structure Basics (meta, headings, sitemap)</td></tr>
+              <tr><td>WK 11</td><td>Connect to Simple Backend (Formspree or Node.js)</td></tr>
+              <tr><td>WK 12</td><td>Rebuild Full Homepage From Scratch — timed</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TUESDAY -->
+    <div class="psec" id="tue">
+      <div class="day-card dc-tue">
+        <div class="dch">
+          <div class="dcnum" style="color:#00e87a">02</div>
+          <div class="dci"><div class="dcd">Tuesday</div><div class="dct">SALES &amp; SCRIPT PRACTICE</div></div>
+          <div class="dco">Outcome: Sharper Persuasion</div>
+        </div>
+        <div class="dcb">
+          <div class="g2" style="margin-bottom:12px">
+            <div class="ib ib-green" style="margin-bottom:0">
+              <h4>Each Week You Must:</h4>
+              <ol style="padding-left:16px">
+                <li style="color:var(--muted);font-size:12px;line-height:1.8">Rewrite your cold email slightly</li>
+                <li style="color:var(--muted);font-size:12px;line-height:1.8">Improve one objection response</li>
+                <li style="color:var(--muted);font-size:12px;line-height:1.8">Practice saying it out loud 10 times</li>
+              </ol>
+            </div>
+            <div class="ib ib-gold" style="margin-bottom:0">
+              <h4>Also Every Week — 1 Sales Concept:</h4>
+              <div style="margin-top:6px">
+                <span class="tag tg">Offers</span><span class="tag tg">Urgency</span><span class="tag tg">Risk Reversal</span><span class="tag tg">Positioning</span><span class="tag tg">Social Proof</span><span class="tag tg">Follow-Up</span>
+              </div>
+            </div>
+          </div>
+          <p style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.15em;color:var(--green);text-transform:uppercase;margin-bottom:8px">6-Week Email Rotation — Repeat the Cycle</p>
+          <table class="rt">
+            <thead><tr><th>Week</th><th>Email Focus</th></tr></thead>
+            <tbody>
+              <tr><td>WK 01</td><td>Shorter version — trim every unnecessary word</td></tr>
+              <tr><td>WK 02</td><td>More direct version — lead with the ask faster</td></tr>
+              <tr><td>WK 03</td><td>More value-focused — lead with what they gain</td></tr>
+              <tr><td>WK 04</td><td>More problem-focused — lead with their pain</td></tr>
+              <tr><td>WK 05</td><td>Social proof version — add a result or case study</td></tr>
+              <tr><td>WK 06</td><td>Stronger CTA version — clearer, specific next step</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEDNESDAY -->
+    <div class="psec" id="wed">
+      <div class="day-card dc-wed">
+        <div class="dch">
+          <div class="dcnum" style="color:#f0a500">03</div>
+          <div class="dci"><div class="dcd">Wednesday</div><div class="dct">AGENCY OUTREACH</div></div>
+          <div class="dco">Outcome: Pipeline Building</div>
+        </div>
+        <div class="dcb">
+          <div class="g3" style="margin-bottom:12px">
+            <div class="ib ib-gold" style="margin-bottom:0">
+              <h4>Each Week:</h4>
+              <ul><li>Research 30 businesses</li><li>Send 60–100 emails</li><li>Log every contact in CRM</li></ul>
+            </div>
+            <div class="ib ib-blue" style="margin-bottom:0">
+              <h4>Track These 4:</h4>
+              <ul>
+                <li><span class="tag tgy" style="font-size:9px">Sent</span></li>
+                <li><span class="tag tb" style="font-size:9px">Opened</span></li>
+                <li><span class="tag tg" style="font-size:9px">Replied</span></li>
+                <li><span class="tag tgr" style="font-size:9px">Booked</span></li>
+              </ul>
+            </div>
+            <div class="ib ib-red" style="margin-bottom:0">
+              <h4>The Non-Negotiable:</h4>
+              <p>Outreach happens even if you don't feel like it. Feeling ≠ action. <strong style="color:var(--text)">Action = results.</strong></p>
+            </div>
+          </div>
+          <div class="ib ib-gold" style="margin-bottom:0">
+            <h4>⚠️ Reply Rate Trigger</h4>
+            <p>If <strong style="color:var(--text)">(Replies ÷ Sent) × 100 &lt; 5%</strong> → Fix the script on Tuesday before next Wednesday's send. Low reply rate = script problem, not outreach volume problem.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THURSDAY -->
+    <div class="psec" id="thu">
+      <div class="day-card dc-thu">
+        <div class="dch">
+          <div class="dcnum" style="color:#bd93f9">04</div>
+          <div class="dci"><div class="dcd">Thursday</div><div class="dct">TECHNICAL LEARNING</div></div>
+          <div class="dco">Outcome: Structured Growth</div>
+        </div>
+        <div class="dcb">
+          <div class="g2" style="margin-bottom:12px">
+            <div class="ib ib-purple" style="margin-bottom:0">
+              <h4>Each Week:</h4>
+              <ol style="padding-left:16px">
+                <li style="color:var(--muted);font-size:12px;line-height:1.8">Complete 2–3 course modules</li>
+                <li style="color:var(--muted);font-size:12px;line-height:1.8">Take notes directly in Notion</li>
+                <li style="color:var(--muted);font-size:12px;line-height:1.8">Build one mini-example from what you learned</li>
+              </ol>
+            </div>
+            <div class="ib ib-gold" style="margin-bottom:0">
+              <h4>The Rule:</h4>
+              <p style="font-size:13px;color:var(--text);font-style:italic">"Watching doesn't count unless you build something from it."</p>
+              <p style="margin-top:6px">Passive consumption = 0 progress. Build a mini-project, however small.</p>
+            </div>
+          </div>
+          <p style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.15em;color:var(--purple);text-transform:uppercase;margin-bottom:8px">Focus Area Cycle — Rotate Through These on Thursdays</p>
+          <table class="rt">
+            <thead><tr><th>Focus Area</th><th>What to Study</th></tr></thead>
+            <tbody>
+              <tr><td style="color:var(--purple)">HTML/CSS</td><td>Layouts, flexbox, grid, responsive patterns, mastery</td></tr>
+              <tr><td style="color:var(--purple)">JavaScript</td><td>DOM manipulation, events, functions, async/await</td></tr>
+              <tr><td style="color:var(--purple)">APIs</td><td>Fetch, REST, JSON, connecting third-party services</td></tr>
+              <tr><td style="color:var(--purple)">Databases</td><td>SQL basics, Supabase, Firebase, data structure</td></tr>
+              <tr><td style="color:var(--purple)">UI/UX</td><td>Typography, spacing, colour theory, component design</td></tr>
+              <tr><td style="color:var(--purple)">SEO Basics</td><td>Meta tags, heading hierarchy, page speed, sitemaps</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRIDAY -->
+    <div class="psec" id="fri">
+      <div class="day-card dc-fri">
+        <div class="dch">
+          <div class="dcnum" style="color:#ff4757">05</div>
+          <div class="dci"><div class="dcd">Friday</div><div class="dct">BUILD SESSION</div></div>
+          <div class="dco">Outcome: Ship Something Public</div>
+        </div>
+        <div class="dcb">
+          <div class="g2" style="margin-bottom:12px">
+            <div class="ib ib-red" style="margin-bottom:0">
+              <h4>Each Friday:</h4>
+              <ul>
+                <li>Improve portfolio with new entry</li>
+                <li>Deploy something live (Vercel / Netlify)</li>
+                <li>Or finish the feature started Monday</li>
+                <li>Tick <strong style="color:var(--text)">Shipped? ✓</strong> in Weekly Tracker</li>
+              </ul>
+            </div>
+            <div class="ib ib-green" style="margin-bottom:0">
+              <h4>By Week 12 You Should Have:</h4>
+              <ul>
+                <li>1 full demo website</li>
+                <li>1 personal portfolio site</li>
+                <li>GitHub activity every week</li>
+                <li>12 components documented</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ib ib-gold" style="margin-bottom:0">
+            <h4>🚀 Ship Checklist — Add as a Notion Template Button</h4>
+            <ul>
+              <li>[ ] Code pushed to GitHub repo</li>
+              <li>[ ] Deployed live URL exists</li>
+              <li>[ ] Added to Build Portfolio with screenshot</li>
+              <li>[ ] "Shipped?" checkbox ticked in Weekly Tracker</li>
+              <li>[ ] GitHub shows a green commit dot for this week</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SATURDAY -->
+    <div class="psec" id="sat">
+      <div class="day-card dc-sat">
+        <div class="dch">
+          <div class="dcnum" style="color:#ff9f43">06</div>
+          <div class="dci"><div class="dcd">Saturday</div><div class="dct">DEEP WORK — LEVERAGE BLOCK</div></div>
+          <div class="dco">2 Hours · No Scrolling</div>
+        </div>
+        <div class="dcb">
+          <div class="g2">
+            <div style="background:rgba(255,159,67,0.06);border:1px solid rgba(255,159,67,0.2);border-radius:4px;padding:14px 16px;position:relative;overflow:hidden">
+              <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--orange)"></div>
+              <p style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;color:var(--orange);text-transform:uppercase;margin-bottom:7px">Week A — Build</p>
+              <p style="font-size:12px;color:var(--muted)">Work on your own project. Full focus. Build something you want to exist. No client pressure, no constraints.</p>
+              <div style="margin-top:8px"><span class="tag to">Personal Project</span><span class="tag to">SaaS MVP</span><span class="tag to">Experiment</span></div>
+            </div>
+            <div style="background:rgba(255,159,67,0.04);border:1px solid rgba(255,159,67,0.15);border-radius:4px;padding:14px 16px;position:relative;overflow:hidden">
+              <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:rgba(255,159,67,0.5)"></div>
+              <p style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;color:var(--orange);text-transform:uppercase;margin-bottom:7px">Week B — Systems</p>
+              <p style="font-size:12px;color:var(--muted)">Improve how your agency operates. Build leverage that saves future time.</p>
+              <ul style="margin-top:8px;padding-left:14px;font-size:12px;color:var(--muted)">
+                <li>Email automation setup</li>
+                <li>Target list building</li>
+                <li>CRM tracking improvements</li>
+                <li>Offer refinement</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUNDAY -->
+    <div class="psec" id="sun">
+      <div class="day-card dc-sun">
+        <div class="dch">
+          <div class="dcnum" style="color:#8b949e">07</div>
+          <div class="dci"><div class="dcd">Sunday</div><div class="dct">CEO REVIEW</div></div>
+          <div class="dco">Close the Week. Open the Next.</div>
+        </div>
+        <div class="dcb">
+          <p style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.15em;color:var(--muted2);text-transform:uppercase;margin-bottom:10px">Answer These 5 Questions Every Sunday — Log in Weekly Tracker</p>
+          <div class="q-list" style="margin-bottom:14px">
+            <div class="q-item"><span class="q-num">Q1</span><span>How many emails did I send this week?</span></div>
+            <div class="q-item"><span class="q-num">Q2</span><span>How many replies did I get? (calculate reply rate)</span></div>
+            <div class="q-item"><span class="q-num">Q3</span><span>What specific skill improved this week?</span></div>
+            <div class="q-item"><span class="q-num">Q4</span><span>What wasted my time — and how do I eliminate it next week?</span></div>
+            <div class="q-item"><span class="q-num">Q5</span><span>What is next week's single most important focus?</span></div>
+          </div>
+          <div class="ib ib-gold" style="margin-bottom:0">
+            <h4>Then Set 3 Goals for Next Week</h4>
+            <div class="g3" style="margin-top:8px;margin-bottom:0">
+              <div style="background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.15);border-radius:3px;padding:11px 12px">
+                <p style="font-family:var(--font-mono);font-size:9px;color:var(--accent2);letter-spacing:0.12em;margin-bottom:5px">TECHNICAL</p>
+                <p style="font-size:11px;color:var(--muted)">What feature or skill to build next Monday</p>
+              </div>
+              <div style="background:rgba(0,232,122,0.06);border:1px solid rgba(0,232,122,0.15);border-radius:3px;padding:11px 12px">
+                <p style="font-family:var(--font-mono);font-size:9px;color:var(--green);letter-spacing:0.12em;margin-bottom:5px">SALES</p>
+                <p style="font-size:11px;color:var(--muted)">Script version to test, outreach volume target</p>
+              </div>
+              <div style="background:rgba(240,165,0,0.06);border:1px solid rgba(240,165,0,0.15);border-radius:3px;padding:11px 12px">
+                <p style="font-family:var(--font-mono);font-size:9px;color:var(--accent);letter-spacing:0.12em;margin-bottom:5px">MONEY</p>
+                <p style="font-size:11px;color:var(--muted)">Revenue target or pipeline milestone to hit</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== MILESTONES ====== -->
+    <div class="sep"></div>
+    <div class="psec" id="milestones">
+      <div class="big-label">MILESTONES</div>
+      <p style="font-size:12px;color:var(--muted);font-family:var(--font-mono);letter-spacing:0.05em;margin-bottom:20px;margin-top:-20px">// ADD AS A TOGGLE IN NOTION — "LONG TERM TARGETS"</p>
+      <div class="ms-list">
+        <div class="ms-row">
+          <div class="ms-age">15–16</div>
+          <div><div class="ms-label">Skill Foundation</div><div class="ms-sub">HTML, CSS, JS mastered · GitHub active · First demo built · 12-week cycle ×1 complete</div></div>
+          <div class="ms-target">Foundation</div>
+        </div>
+        <div class="ms-row">
+          <div class="ms-age">16–17</div>
+          <div><div class="ms-label">First Income</div><div class="ms-sub">First client closed · Portfolio live · Outreach system running · CRM tracking deals</div></div>
+          <div class="ms-target">£1k–£3k</div>
+        </div>
+        <div class="ms-row">
+          <div class="ms-age">17–18</div>
+          <div><div class="ms-label">Repeatable Revenue</div><div class="ms-sub">3–5 clients · Referral pipeline starting · Backend skills added · Retainer model testing</div></div>
+          <div class="ms-target">£5k–£15k</div>
+        </div>
+        <div class="ms-row">
+          <div class="ms-age">18–19</div>
+          <div><div class="ms-label">Independent Income</div><div class="ms-sub">Systems documented · Outsourcing tested · Niche specialization chosen · Less time-for-money</div></div>
+          <div class="ms-target">£20k–£35k</div>
+        </div>
+        <div class="ms-row">
+          <div class="ms-age">19–21</div>
+          <div><div class="ms-label">Scale Phase</div><div class="ms-sub">Agency model or productized service · Consistent MRR · Team or contractors managed</div></div>
+          <div class="ms-target">£80k–£120k</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMULA -->
+    <div class="sep"></div>
+    <div class="psec" id="formula">
+      <div class="formula">
+        <div class="formula-txt">SKILL <span class="plus">+</span> SALES <span class="plus">+</span> SHIPPING <span class="eq">=</span> COMPOUNDING</div>
+        <div class="formula-sub">You don't need to be extreme. You need to be consistent for 3 years.</div>
+      </div>
+      <div class="g2">
+        <div class="ib ib-red">
+          <h4>What most people do:</h4>
+          <p>"Try stuff" with no system. No tracking. No review. No compounding. 3 months of effort → give up → restart → same result.</p>
+        </div>
+        <div class="ib ib-green">
+          <h4>What you'll do:</h4>
+          <p>Run a system. Track everything. Review weekly. Build compounding skill + pipeline + proof for 3 years straight. No resets.</p>
+        </div>
+      </div>
+
+      <!-- LAUNCH PROJECT -->
+      <div style="margin-top:36px">
+        <div class="sec-head">
+          <span class="sec-emoji">🎯</span>
+          <span class="sec-title" style="font-size:24px">LAUNCH PROJECT PAGE</span>
+          <span class="sec-badge b-green">Sub-page · Create at Age 16</span>
+        </div>
+        <div class="sec-line"></div>
+        <div class="ib ib-gold">
+          <h4>Create this sub-page when you're ready to launch — include these sections:</h4>
+          <ul>
+            <li><strong style="color:var(--text)">Idea</strong> — What you're building and why now</li>
+            <li><strong style="color:var(--text)">Target Market</strong> — Exact type of business or person you serve</li>
+            <li><strong style="color:var(--text)">MVP Build Checklist</strong> — Minimum viable pages and features</li>
+            <li><strong style="color:var(--text)">Launch Date</strong> — A specific date, not "soon"</li>
+            <li><strong style="color:var(--text)">Revenue Tracker</strong> — Month 1 / Month 3 / Month 6 targets</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const sections = document.querySelectorAll('.psec[id]');
+const navItems = document.querySelectorAll('.nav-item[href]');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navItems.forEach(n => n.classList.remove('active'));
+      const a = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
